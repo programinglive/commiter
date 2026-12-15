@@ -63,6 +63,37 @@ npx @programinglive/commiter
 
 After installation in your project, the Husky hooks will be automatically set up for commit message validation.
 
+### Example: an npm project using Node's test runner
+
+Run the following from a new project directory. In an existing project, keep your
+current `test` script and skip `git init` and `npm init -y`.
+
+```bash
+git init
+npm init -y
+npm pkg set "scripts.test=node --test"
+npm exec --yes --package=@programinglive/commiter -- commiter
+mkdir test
+```
+
+Save this smoke test as `test/smoke.test.cjs` and run `npm test`:
+
+```js
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+
+test('smoke test', () => assert.equal(2 + 2, 4));
+```
+
+Confirm the setup created `.husky/commit-msg` and `commitlint.config.cjs`,
+then use ordinary `git commit` with a message such as `chore: initialize project`.
+
+The commands work in macOS and Linux shells or Windows PowerShell. On Windows,
+use Git for Windows and confirm `git` and `npm` are on PATH in the same terminal.
+Keep generated Husky shell files in LF format, especially on Windows. On each
+platform, verify that an invalid commit message is rejected and a conventional
+one is accepted in a disposable repository.
+
 ### Recommended MCP workflow companion
 
 For a guided end-to-end engineering workflow, install the [Development Workflow MCP Server](https://github.com/programinglive/dev-workflow-mcp-server) alongside Commiter:
